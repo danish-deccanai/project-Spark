@@ -1,0 +1,141 @@
+# Project Spark audit rules, encoded from Project Spark Training Guide V3.
+# Changing a rule here changes the audit; bump `version` whenever you edit this file.
+version: "v3.1-2026-12-02"  # v3.1: human-vs-agent delta (eval report 2 Dec)
+
+match_types:
+  - exact_match
+  - incorrect_match
+  - not_sure
+  - competitor_page_problem
+  - reference_page_problem
+
+stage_statuses:
+  ann: [SUBMITTED]
+  qc: [APPROVED, REJECTED]
+  sqc: [APPROVED, REJECTED, REASSIGNED_SAME]
+
+# Training Guide V3 §3.1: suggested comment per match type. Since the 24/11 calibration any grammatically
+# correct wording is accepted, so these are suggestions only and are no longer checked (R5 wording check removed).
+standard_comments:
+  exact_match:
+    - "Product and its attributes are matching"
+  incorrect_match:
+    - "Product attributes are different"
+    - "Products are different"
+  not_sure:
+    - "OC page does not have important info"
+    - "Info not sufficient on competitor page"
+    - "Info not sufficient in reference page"
+    - "No description available on competitor page"
+    - "Multiple product variants info available on competitor"
+    - "Primary attributes are missing"
+  competitor_page_problem:
+    - "Competitor error"
+  reference_page_problem:
+    - "Reference 404 error"
+
+# Note for page problems. 18/11 instruction: Note "Page Error" and mention the error message in the comment.
+# The first value is the expected Note; legacy V3 values are accepted with a Minor reminder.
+page_problem_notes:
+  competitor_page_problem: ["Page Error"]
+  reference_page_problem: ["Page Error"]
+page_problem_legacy_notes: ["Comp error", "Ref 404", "Competitor error", "Reference 404 error"]
+
+# Exact Match Note: blank or N/A (24/11 guide: N/A).
+exact_match_allowed_notes: ["", "n/a", "na", "n.a."]
+
+# Training Guide V3 §3.2 client Note keywords, joined with | when several apply.
+note_keywords:
+  - Color
+  - Color Code
+  - Product type
+  - Size
+  - Model
+  - Count
+  - Pack
+  - Sets
+  - Ounce
+  - Gram
+  - ML
+  - LBs
+  - Scent
+  - Flavor
+  - Design
+  - Gender
+  - Edition
+  - Condition
+  - Hours
+  # Not in the V3 §3.2 list but used by QC and SQC in the 23 Nov export. T&Q to confirm.
+  - Brand
+
+# Training Guide V3 §5: attributes whose absence makes the task Not Sure (C8) when the vision model does not
+# say whether the attribute defines the product variant. From v3.1 the model marks each attribute as
+# defining / descriptive / packaging_label, and only an unresolved *defining* attribute gives Not Sure.
+primary_attributes: [brand, pack, count, size, colour, flavour, scent, finish, unit_of_measure, format]
+
+# Listing labels for the container or presentation (Container vs Jar). A difference in these is ignored
+# when the images show the same pack or the barcodes match (3UZCNR).
+packaging_label_attributes: [container, container_type, packaging, package, package_type, packaging_type,
+                             presentation, envase, tipo_de_envase, presentacion]
+
+# Units in a listing (80B70X: "x3" in the OC title and URL). Only clear multi-pack phrases count:
+# "x3", "pack of 3", "paquete de 3", "kit de 3", "3-pack". Words such as "count", "pzas" or "piezas" are not
+# used, because they usually describe the contents of one pack (80 wipes, 20 sausages).
+multipack_words: [pack, paquete, kit, set, combo, caja, estuche]
+
+# Attributes whose absence does not change the result (§5).
+missing_ok_attributes: [model_number, upc]
+# Missing is fine only when the images match (§5).
+missing_ok_if_images_match: [style, material]
+
+# Training Guide V3 §7: every listed attribute must match (C9).
+category_mandatory_attributes:
+  jewelry: [product_type, brand, finish, metal_type, stone_count, stone_type, size, weight, quality, colour]
+  furniture: [brand, dimensions, finish, count, material, style]
+  apparel: [brand, size, colour, gender, age_group, count]
+  shoes: [brand, size, colour, gender, age_group, count]
+  handbags: [brand, size, colour, gender, age_group, count]
+  toys: [brand, age_group, count, style]
+  tyres: [brand, load_index, size, speed_rating]
+  mattresses: [brand, mattress_type, comfort_level, size]
+  tvs: [brand, screen_size, resolution, display_technology, hdmi_ports, model_number, streaming]
+  cell_phones: [brand, lock_status, model_number, capacity, phone_type, camera_resolution, colour]
+  grills: [brand, btu, grill_type, colour, dimensions, material]
+
+# Training Guide V3 §4 and C3: condition values and the Spanish terms the extractor maps to them.
+conditions:
+  new: [new, nuevo]
+  refurbished: [refurbished, reacondicionado]
+  renewed: [renewed, renovado]
+  used: [used, usado, seminuevo]
+  open_box: [open box, caja abierta]
+
+# Training Guide V3 §1 plus the list T&Q shared on 24 Nov.
+competitor_domains:
+  mercadolibre.com.mx: Mercado Libre
+  amazon.com.mx: Amazon Mexico
+  liverpool.com.mx: Liverpool
+  coppel.com: Coppel
+  coppel.com.mx: Coppel
+  bodegaaurrera.com.mx: Bodega Aurrera
+  chedraui.com.mx: Chedraui
+  sears.com.mx: Sears
+  soriana.com: Soriana
+  soriana.com.mx: Soriana
+  lacomer.com.mx: La Comer
+  superaki.mx: Super Aki
+  farmaciasanpablo.com.mx: Farmacia San Pablo
+  fahorro.com: Farmacias del Ahorro
+  fahorro.com.mx: Farmacias del Ahorro
+  casaley.com.mx: Casa Ley
+  elpalaciodehierro.com: El Palacio de Hierro
+  elpalaciodehierro.com.mx: El Palacio de Hierro
+  heb.com.mx: HEB
+  citymarket.com.mx: City Market
+  costco.com.mx: Costco
+  elektra.mx: Elektra
+  elektra.com.mx: Elektra
+  farmaciasguadalajara.com.mx: Farmacias Guadalajara
+  fresko.com.mx: Fresko
+  homedepot.com.mx: Home Depot
+  suburbia.com.mx: Suburbia

@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+.pytest_cache/
+# Audit database and copied screenshots contain client data and names
+data/
+
+# Local secrets (LLM gateway key)
+.env
+
+# Google service account keys
+*service-account*.json
+secrets/
+
+# Client exports (annotator names and emails) and Project Spark documents
+doc/

@@ -1,0 +1,16 @@
+[server]
+# Only this computer can open the dashboard: it shows client screenshots and annotator names.
+address = "localhost"
+port = 8501
+headless = true
+# Reload the page when the code changes.
+runOnSave = true
+# Also reload when the pipeline code changes, not only the page file.
+folderWatchList = ["spark_audit"]
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+# Accent colour for buttons, tabs, sliders and links.
+primaryColor = "#2563eb"
